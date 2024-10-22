@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{graphicx}  % Required for including images
+
+\begin{document}
+
+\section{Introduction}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+In Figure \ref{fig:example-image}, we show an example of an image. 
+Mauris nec maximus lorem, at fringilla augue.
+
+\section{Example Image}
+
+\begin{figure}[h]  % 'h' makes LaTeX place the figure 'here' if possible
+    \centering
+    \includegraphics[width=0.5\textwidth]{DPhot-8-min.jpg}  % Placeholder image
+    \caption{This is an example image.}
+    \label{fig:example-image}  % Label for cross-referencing
+\end{figure}
+
+Integer eget tortor ut metus interdum pharetra. Phasellus gravida turpis ut libero sodales, nec facilisis nisi sollicitudin. Curabitur eget sapien augue. 
+See how the image is referred to in the text as Figure \ref{fig:example-image}.
+
+\end{document}

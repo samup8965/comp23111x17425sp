@@ -1,0 +1,7 @@
+\contentsline {section}{\numberline {1}Algorithms: Cooking Up Programs}{3}{}%
+\contentsline {section}{\numberline {2}Finite automata: The Black Box}{3}{}%
+\contentsline {section}{\numberline {3}Systems of Logic: Boolean Bases}{3}{}%
+\contentsline {section}{\numberline {4}Simulation: The Monte Carlo method}{3}{}%
+\contentsline {section}{\numberline {5}Gödel's Theorem: Limits on Logic}{3}{}%
+\contentsline {section}{\numberline {6}Can machines think?}{4}{}%
+\contentsline {section}{\numberline {7}But what is LaTeX good for?}{4}{}%
