@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            margin: 20px auto;
+            width: 200px;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .result,
+        .history,
+        .leaderboard {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background: #fff;
+        }
+
+        .history,
+        .leaderboard {
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+    <script>
+        function submitGuess(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            // Get the guess value from the input field
+            const guess = document.getElementById("guess").value;
+            const resultDiv = document.getElementById("result");
+            const historyDiv = document.getElementById("history");
+            const leaderboardDiv = document.getElementById("leaderboard");
+
+            // Prepare AJAX request
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "game.php", true);
+            xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+            // Handle the response from game.php
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    const response = JSON.parse(xhr.responseText);
+                    resultDiv.innerHTML = response.message;
+
+                    // Update history and leaderboard
+                    historyDiv.innerHTML = "<strong>Guess History:</strong> " + response.history.join(", ");
+                    leaderboardDiv.innerHTML = "<strong>Leaderboard (Best Scores):</strong><br>" +
+                        response.leaderboard.map(score => ` ${score} guesses`).join("<br>");
+
+                    // Check if game is over (after successful guess)
+                    if (response.message.includes("Congratulations")) {
+                        setTimeout(() => {
+                            window.location.href = "index.html"; // Redirect after 5 seconds
+                        }, 5000);
+                    }
+                }
+            };
+
+            // Send the guess to game.php
+            xhr.send("guess=" + guess);
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Guess the Number!</h1>
+    <form onsubmit="submitGuess(event)">
+        <label for="guess">Enter your guess (1-100):</label>
+        <input type="number" id="guess" name="guess" min="1" max="100" required>
+        <button type="submit">Submit Guess</button>
+    </form>
+
+    <!-- Result division for displaying feedback -->
+    <div id="result" class="result"></div>
+    <!-- History of guesses -->
+    <div id="history" class="history"></div>
+    <!-- Leaderboard for best scores -->
+    <div id="leaderboard" class="leaderboard"></div>
+</body>
+
+</html>
