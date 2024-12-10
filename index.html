@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Trivia Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Get Trivia Facts About a Date</h1>
+        <form action="index.php" method="POST">
+            <label for="month">Month (1-12):</label>
+            <input type="number" id="month" name="month" min="1" max="12" required>
+
+            <label for="day">Day (1-31):</label>
+            <input type="number" id="day" name="day" min="1" max="31" required>
+
+            <button type="submit">Get Trivia Facts</button>
+        </form>
+
+        <?php
+        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+            $month = $_POST['month'];
+            $day = $_POST['day'];
+
+            // Validate the input
+            if ($month >= 1 && $month <= 12 && $day >= 1 && $day <= 31) {
+                // Construct the API URL
+                $url = "http://numbersapi.com/{$month}/{$day}/date?json";
+                $json = file_get_contents($url);
+                $data = json_decode($json, true);
+
+                // Display the facts
+                if (isset($data['text'])) {
+                    echo "<h2>Facts for {$month}/{$day}:</h2>";
+                    for ($i = 0; $i < 5; $i++) {
+                        echo "<p>Fact " . ($i + 1) . ": {$data['text']}</p>";
+                    }
+                } else {
+                    echo "<p>No facts found. Try a different date.</p>";
+                }
+            } else {
+                echo "<p>Please enter a valid month (1-12) and day (1-31).</p>";
+            }
+        }
+        ?>
+    </div>
+</body>
+
+</html>
