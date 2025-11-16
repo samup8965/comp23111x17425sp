@@ -22,7 +22,7 @@ $sql = "SELECT
 
 // If theres a search term, add it to the query
 if (!empty($search_name)) {
-    $sql .= "WHERE e.name LIKE :search_name"
+    $sql .= " WHERE e.name LIKE :search_name";
 }
 
 $stmt = $pdo->prepare($sql);
@@ -249,9 +249,6 @@ $employees_count = count($employees);
         transition: background-color 0.2s;
     }
     
-    .btn-view-profile:hover {
-        background-color: #0056b3;
-    }
 </style>
 
 
