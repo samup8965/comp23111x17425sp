@@ -17,30 +17,36 @@ $sql = "SELECT
         FROM employee e
         INNER JOIN role r ON e.role_id = r.role_id
         INNER JOIN department d ON r.department_id = d.department_id
-        INNER JOIN location l ON e.location_id = l.location_id
-        ORDER BY e.name ASC";
+        INNER JOIN location l ON e.location_id = l.location_id";
 
 // If theres a search term, add it to the query
 if (!empty($search_name)) {
     $sql .= " WHERE e.name LIKE :search_name";
 }
 
-$stmt = $pdo->prepare($sql);
+$sql .= " ORDER BY e.name ASC";
 
-// If searching, bind the parameter with wildcards for partial matching
-if (!empty($search_name)) {
-    $stmt->bindValue(':search_name', '%' . $search_name . '%', PDO::PARAM_STR);
+// graceful handling
+
+try {
+
+    $stmt = $pdo->prepare($sql);
+
+    // If searching, bind the parameter with wildcards for partial matching
+    if (!empty($search_name)) {
+        $stmt->bindValue(':search_name', '%' . $search_name . '%', PDO::PARAM_STR);
+    }
+
+    // Execute the query
+    $stmt->execute();
+    // Fetch results and returns as a list of dictionaries
+    $employees = $stmt->fetchAll();
+    // Count how many employees we found
+    $employees_count = count($employees);
+} catch (PDOException $e) {
+    echo "Database error: " . $e->getMessage();
 }
 
-
-// Execute the query
-$stmt->execute();
-
-// Fetch results and returns as a list of dictionaries
-$employees = $stmt->fetchAll();
-
-// Count how many employees we found
-$employees_count = count($employees);
 
 ?>
 
