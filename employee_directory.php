@@ -40,16 +40,9 @@ $employees_count = count($employees);
 <!-- Shows how many were found-->
     <div class="results-info">
         <p>
-            <strong>
-                <?php echo $employee_count; ?>
-            </strong> employees found
+             <?php echo $employee_count . "employees found" ?>
         </p>
     </div>
-
-<?php
-$employee_count = count($employees);
-echo "DEBUG: Count is: " . $employee_count . "<br>";
-?>
 
 <!-- I use htmlspecialchars to make sure text stayes and not executable code -->
 
