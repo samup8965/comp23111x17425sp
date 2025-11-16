@@ -1,19 +1,21 @@
 <?php
-
 // Database Configurations
+$host = "localhost";  
+$dbname = "x17425sp"; 
+$username = "x17425sp";
+$password = "9MC4Pw6Wd6uMwZijaN8/1tnWc1p23DDhJbzh+zVRqkA";  
 
-$host = "localhost"
-$dbname = "x17425sp"
-$username = "x17425sp"
-$password = "9MC4Pw6Wd6uMwZijaN8/1tnWc1p23DDhJbzh+zVRqkA"
-
-$options = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-
+// Set PDO options
+$options = [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, 
+];
 
 try {
+    // Create PDO connection
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password, $options);
-} catch (PDOException e) {
-
-    exit("Connection failed " , $e->getMessage())
+    
+    
+} catch (PDOException $e) {  
+    die("Connection failed: " . $e->getMessage());  
 }
 ?>
