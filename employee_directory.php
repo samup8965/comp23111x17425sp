@@ -104,6 +104,7 @@ $employees_count = count($employees);
         padding: 10px;
         background-color: #f0f0f0;
         border-radius: 5px;
+        color: #333;
     }
     
     /* Grid layout for cards */
@@ -128,23 +129,6 @@ $employees_count = count($employees);
     .employee-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    }
-    
-    /* Avatar/Profile Picture */
-    .employee-avatar {
-        width: 80px;
-        height: 80px;
-        margin: 0 auto 15px;
-        background-color: #007bff;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    .avatar-icon {
-        font-size: 40px;
-        color: white;
     }
     
     /* Employee name */
