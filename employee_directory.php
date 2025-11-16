@@ -3,6 +3,7 @@
 require_once "db_connect.php";
 require_once "includes/header.php";
 
+$search_name = isset($_GET["search_name"]) ? trim($_GET['search_name']) : "";
 
 $sql = "SELECT 
             e.employee_id,
@@ -19,8 +20,21 @@ $sql = "SELECT
         INNER JOIN location l ON e.location_id = l.location_id
         ORDER BY e.name ASC";
 
+// If theres a search term, add it to the query
+if (!empty($search_name)) {
+    $sql .= "WHERE e.name LIKE :search_name"
+}
+
+$stmt = $pdo->prepare($sql);
+
+// If searching, bind the parameter with wildcards for partial matching
+if (!empty($search_name)) {
+    $stmt->bindValue(':search_name', '%' . $search_name . '%', PDO::PARAM_STR);
+}
+
+
 // Execute the query
-$stmt = $pdo->query($sql);
+$stmt->execute();
 
 // Fetch results and returns as a list of dictionaries
 $employees = $stmt->fetchAll();
@@ -36,11 +50,35 @@ $employees_count = count($employees);
     <h2> Employee Directory </h2>
     <p class = "subtitle"> Browse all employees in the company</p>
 
+<!-- Search Form-->
+<div class="search-box"> 
+    <form method = "GET">
+        <input
+            type = "text"
+            name = "search_name"
+            placeholder = "Search employee"
+            value = "<?php echo htmlspecialchars($search_name); ?>"
+            class="search-input"
+        >
+        <button type="submit" class="btn-search">Search</button>
+        <?php if (!empty($search_name)): ?>
+                <a href="?" class="btn-clear">Clear</a>
+            <?php endif; ?>
+    </form>
+
+</div>
+
 
 <!-- Shows how many were found-->
     <div class="results-info">
         <p>
-             <?php echo $employees_count . "employees found" ?>
+             <?php 
+             if (!empty($search_name)) {
+                 echo $employees_count . " employees found matching '" . htmlspecialchars($search_name) . "'";
+             } else {
+                 echo $employees_count . " employees found";
+             }
+             ?>
         </p>
     </div>
 
@@ -97,6 +135,52 @@ $employees_count = count($employees);
     .subtitle {
         color: #666;
         margin-bottom: 30px;
+    }
+
+    .search-box {
+        margin-bottom: 20px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .search-box form {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1em;
+    }
+
+
+    .btn-search {
+        padding: 10px 25px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color 0.2s;
+    }
+    
+    .btn-search:hover {
+        background-color: #0056b3;
+    }
+    
+    .btn-clear {
+        padding: 10px 25px;
+        background-color: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.2s;
     }
     
     .results-info {
