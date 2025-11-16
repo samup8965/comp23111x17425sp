@@ -40,7 +40,7 @@ $employees_count = count($employees);
 <!-- Shows how many were found-->
     <div class="results-info">
         <p>
-             <?php echo $employee_count . "employees found" ?>
+             <?php echo $employees_count . "employees found" ?>
         </p>
     </div>
 
