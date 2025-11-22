@@ -165,13 +165,17 @@ function formatDate($date) {
             <div class="info-grid">
                 <div class="info-item">
                     <span class="info-label">Contact Name:</span>
-                    <span class="info-value"><?= htmlspecialchars($employee['emergency_contact_name']); ?></span>
+                    <span class="info-value"><?= !empty($employee['emergency_contact_name']) ?  htmlspecialchars($employee['emergency_contact_name']) : "Not specified" ; ?></span>
                 </div>
 
-                 <div class="info-item">
-                    <span class="info-label">Contact Relationship:</span>
-                    <span class="info-value"><?= htmlspecialchars($employee['emergency_contact_relationship']); ?></span>
-                </div>
+                <div class="info-item">
+            <span class="info-label">Contact Relationship:</span>
+            <span class="info-value">
+                <?= !empty($employee['emergency_contact_relationship']) 
+                    ? htmlspecialchars($employee['emergency_contact_relationship']) 
+                    : 'Not specified'; ?>
+            </span>
+        </div>
 
                 
                 <div class="info-item">
