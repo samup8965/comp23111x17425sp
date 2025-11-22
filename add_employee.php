@@ -23,12 +23,12 @@ function generateEmployeeID($pdo, $role_name) {
         'Industry Researcher' => '142'
     ];
 
-    $dept_code = $dept_codes[$role_name]
+    $dept_code = $dept_codes[$role_name];
 
-    $attempts = 0
+    $attempts = 0;
 
     do {
-        $random_suffix = str_pad(rand(0,99999), 5, "0", STR_PAD_LEFT)
+        $random_suffix = str_pad(rand(0,99999), 5, "0", STR_PAD_LEFT);
         $employee_id = $dept_code . $random_suffix;
 
         $check = $pdo->prepare("SELECT employee_id FROM employee WHERE employee_id = ?");
@@ -45,7 +45,7 @@ function generateEmployeeID($pdo, $role_name) {
         
     }
 
-    return $employee_id
+    return $employee_id;
 
 
 
