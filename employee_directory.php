@@ -19,7 +19,7 @@ $filter_start_date = isset($_GET['filter_start_date']) ? trim($_GET['filter_star
 // get all unique departments, roles, and locations for the filter dropdowns
 $departments = $pdo->query("SELECT DISTINCT department_name FROM department ORDER BY department_name")->fetchAll(PDO::FETCH_COLUMN);
 $roles = $pdo->query("SELECT DISTINCT role_name FROM role ORDER BY role_name")->fetchAll(PDO::FETCH_COLUMN);
-$locations = $pdo->query("SELECT DISTINCT CONCAT(location_name, ', ', city) as full_location FROM location ORDER BY location_name")->fetchAll(PDO::FETCH_COLUMN);
+$locations = $pdo->query("SELECT DISTINCT CONCAT(location_name, ', ', city) as full_location FROM location ORDER BY full_location")->fetchAll(PDO::FETCH_COLUMN);
 
 
 $sql = "SELECT 
