@@ -18,12 +18,11 @@ try {
                 e.employee_id,
                 e.name,
                 e.email,
-                e.phone,
                 e.dob,
                 e.hired_date,
                 e.salary,
                 e.home_address,
-                e.nib,
+                e.nin,
                 e.contract,
                 e.emergency_contact_name,
                 e.emergency_contact_phone,
@@ -95,7 +94,7 @@ function formatDate($date) {
                 
                 <div class="info-item">
                     <span class="info-label">National Insurance Number:</span>
-                    <span class="info-value"><?= htmlspecialchars($employee['nib']); ?></span>
+                    <span class="info-value"><?= htmlspecialchars($employee['nin']); ?></span>
                 </div>
             </div>
         </div>
@@ -113,10 +112,6 @@ function formatDate($date) {
                     </span>
                 </div>
                 
-                <div class="info-item">
-                    <span class="info-label">Phone:</span>
-                    <span class="info-value"><?= htmlspecialchars($employee['phone']); ?></span>
-                </div>
                 
                 <div class="info-item">
                     <span class="info-label">Home Address:</span>
@@ -173,11 +168,18 @@ function formatDate($date) {
         <!-- Emergency Contact Section -->
         <div class="profile-section">
             <h3 class="section-title">Emergency Contact</h3>
+
             <div class="info-grid">
                 <div class="info-item">
                     <span class="info-label">Contact Name:</span>
                     <span class="info-value"><?= htmlspecialchars($employee['emergency_contact_name']); ?></span>
                 </div>
+
+                 <div class="info-item">
+                    <span class="info-label">Contact Relationship:</span>
+                    <span class="info-value"><?= htmlspecialchars($employee['emergency_contact_relationship']); ?></span>
+                </div>
+
                 
                 <div class="info-item">
                     <span class="info-label">Contact Phone:</span>
