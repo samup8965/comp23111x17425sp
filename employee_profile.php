@@ -169,19 +169,21 @@ function formatDate($date) {
                 </div>
 
                 <div class="info-item">
-            <span class="info-label">Contact Relationship:</span>
-            <span class="info-value">
-                <?= !empty($employee['emergency_contact_relationship']) 
-                    ? htmlspecialchars($employee['emergency_contact_relationship']) 
-                    : 'Not specified'; ?>
-            </span>
-        </div>
+                    <span class="info-label">Contact Relationship:</span>
+                    <span class="info-value"><?= !empty($employee['emergency_contact_relationship']) ?  htmlspecialchars($employee['emergency_contact_relationship']) : "Not specified" ; ?></span>
+                </div>
 
-                
                 <div class="info-item">
                     <span class="info-label">Contact Phone:</span>
-                    <span class="info-value"><?= htmlspecialchars($employee['emergency_contact_phone']); ?></span>
+                    <span class="info-value"><?= !empty($employee['emergency_contact_phone']) ?  htmlspecialchars($employee['emergency_contact_phone']) : "Not specified" ; ?></span>
                 </div>
+
             </div>
         </div>
+
+
+<?php
+// Include footer
+require_once 'includes/footer.php';
+?>
 

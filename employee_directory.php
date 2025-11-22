@@ -256,25 +256,6 @@ try {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <?php
 // Include footer
 require_once 'includes/footer.php';
