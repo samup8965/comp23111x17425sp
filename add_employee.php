@@ -27,14 +27,6 @@ function generateEmployeeID($pdo, $role_name) {
         'Product Designer' => '143'
     ];
 
-    // DEBUG: show what role name is being passed
-    // You can remove or comment this line after debugging
-    error_log("Generating Employee ID for role: $role_name");
-
-    // Check if role exists in our department code mapping
-    if (!isset($dept_codes[$role_name])) {
-        throw new Exception("Role '$role_name' does not have a department code defined!");
-    }
 
     $dept_code = $dept_codes[$role_name];
 
