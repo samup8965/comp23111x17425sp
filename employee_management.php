@@ -20,13 +20,12 @@ require_once "includes/header.php";
         
      
         <div class="management-card">
-           
             <h3>Update Employee Information</h3>
             <p>Edit and modify existing employee information such as contact details, salary, role, or department</p>
             <a href="update_employee.php" class="btn-action">Update Employee</a>
         </div>
-        
-        <!-- Promote Employee Card -->
+
+        <div class="management-card">
             <h3>Process Promotion</h3>
             <p>Award percentage-based pay raises to employees and process promotions</p>
             <a href="promote_employee.php" class="btn-action">Process Promotion</a>
