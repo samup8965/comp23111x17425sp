@@ -73,6 +73,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $emergency_relationship = trim($_POST['emergency_relationship'] ?? '');
     $hired_date = trim($_POST['hired_date'] ?? '');
 
+    echo($role_name);
+
     // SERVER SIDE VALIDATION
 
     if (empty($name)) {
