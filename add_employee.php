@@ -19,7 +19,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $contract = trim($_POST['contract'] ?? '');
     $nin = trim($_POST['nin'] ?? '');
     $role_name = trim($_POST['role_name'] ?? '');
-    $department_name = trim($_POST['department_name'] ?? '');
     $location_id = trim($_POST['location_id'] ?? '');
     $emergency_name = trim($_POST['emergency_name'] ?? '');
     $emergency_phone = trim($_POST['emergency_phone'] ?? '');
@@ -307,35 +306,17 @@ try {
             <div class="form-row">
                 <div class="form-group">
                     <label for="role_name">Position/Role: <span class="required">*</span></label>
-                    <input 
-                        type="text" 
-                        id="role_name" 
-                        name="role_name" 
-                        required
-                        list="roles-list"
-                        value="<?php echo htmlspecialchars($_POST['role_name'] ?? ''); ?>"
-                        placeholder="e.g., Front End Developer"
-                    >
-                    <datalist id="roles-list">
+                    <select id="role_name" name="role_name" required>
+                        <option value="">-- Select Position --</option>
                         <?php foreach ($roles as $role): ?>
-                            <option value="<?php echo htmlspecialchars($role); ?>">
-                        <?php endforeach; ?>
-                    </datalist>
-                </div>
-                
-                <div class="form-group">
-                    <label for="department_name">Department: <span class="required">*</span></label>
-                    <select id="department_name" name="department_name" required>
-                        <option value="">-- Select Department --</option>
-                        <?php foreach ($departments as $dept): ?>
-                            <option value="<?php echo htmlspecialchars($dept); ?>"
-                                    <?php echo (isset($_POST['department_name']) && $_POST['department_name'] === $dept) ? 'selected' : ''; ?>>
-                                <?php echo htmlspecialchars($dept); ?>
+                            <option value="<?php echo htmlspecialchars($role); ?>"
+                                    <?php echo (isset($_POST['role_name']) && $_POST['role_name'] === $role) ? 'selected' : ''; ?>>
+                                <?php echo htmlspecialchars($role); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-            </div>
+                
             
             <div class="form-row">
                 <div class="form-group">
