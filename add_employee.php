@@ -3,6 +3,54 @@
 require_once "db_connect.php";
 require_once "includes/header.php";
 
+function generateEmployeeID($pdo, $role_name) {
+
+    $dept_codes = [
+        'Factory Worker' => '122',
+        'Delivery Driver' => '123',
+        'Health & Safety Officer' => '121',
+        'Front End Developer' => '151',
+        'Back End Developer' => '152',
+        'Full Stack Developer' => '153',
+        'Cyber Security' => '155',
+        'CTO' => '112',
+        'CMO' => '112',
+        'CEO' => '112',
+        'PA' => '112',
+        'Financial Analyst' => '132',
+        'Product Designer' => '143',
+        'Brand Developer' => '141',
+        'Industry Researcher' => '142'
+    ];
+
+    $dept_code = $dept_codes[$role_name]
+
+    $attempts = 0
+
+    do {
+        $random_suffix = str_pad(rand(0,99999), 5, "0", STR_PAD_LEFT)
+        $employee_id = $dept_code . $random_suffix;
+
+        $check = $pdo->prepare("SELECT employee_id FROM employee WHERE employee_id = ?");
+        $check->execute([$employee_id]);
+        $exists = $check->fetch();
+        
+        $attempts++;
+
+
+    } while ($exists && $attempts < 100);
+
+    if ($attempts >= 100) {
+        throw new Exception("Could not generate unique employee ID after 100 attempts");
+        
+    }
+
+    return $employee_id
+
+
+
+}
+
 
 $errors = [];
 $success = false;
@@ -123,7 +171,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (empty($errors)) {
         try {
+            $employee_id = generateEmployeeID($pdo, $role_name)
             $insert_sql = "INSERT INTO employee (
+                employee_id,
                 name, 
                 email, 
                 dob, 
@@ -141,6 +191,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             
             $insert_stmt = $pdo->prepare($insert_sql);
             $insert_stmt->execute([
+                $employee_id
                 $name,
                 $email,
                 $dob,
@@ -156,7 +207,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             ]);
             
             $success = true;
-            $new_employee_id = $pdo->lastInsertId();
         } catch (PDOException $e) {
             $errors[] = "Error inserting employee: " . $e->getMessage();
         }
