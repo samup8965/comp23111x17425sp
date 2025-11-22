@@ -5,7 +5,7 @@ require_once "includes/header.php";
 
 
 $errors = [];
-$sucess = false;
+$success = false;
 
 // Process the form submission
 
@@ -189,6 +189,7 @@ try {
 } catch (PDOException $e) {
     $locations = [];
 }
+?>
 
 
 <div class="container">
@@ -197,7 +198,7 @@ try {
     
     <?php if ($success): ?>
         <div class="success-message">
-            <h3>✓ Employee Added Successfully!</h3>
+            <h3> Employee Added Successfully!</h3>
             <p>Employee <strong><?php echo htmlspecialchars($name); ?></strong> has been added to the system.</p>
             <p>Employee ID: <strong><?php echo $new_employee_id; ?></strong></p>
             <div class="success-actions">
