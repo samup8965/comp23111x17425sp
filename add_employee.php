@@ -171,7 +171,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (empty($errors)) {
         try {
-            $employee_id = generateEmployeeID($pdo, $role_name)
+            $employee_id = generateEmployeeID($pdo, $role_name);
             $insert_sql = "INSERT INTO employee (
                 employee_id,
                 name, 
@@ -191,7 +191,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             
             $insert_stmt = $pdo->prepare($insert_sql);
             $insert_stmt->execute([
-                $employee_id
+                $employee_id,
                 $name,
                 $email,
                 $dob,
@@ -246,7 +246,7 @@ try {
         <div class="success-message">
             <h3> Employee Added Successfully!</h3>
             <p>Employee <strong><?php echo htmlspecialchars($name); ?></strong> has been added to the system.</p>
-            <p>Employee ID: <strong><?php echo $new_employee_id; ?></strong></p>
+            <p>Employee ID: <strong><?php echo $employee_id; ?></strong></p>
             <div class="success-actions">
                 <a href="add_employee.php" class="btn-action">Add Another Employee</a>
                 <a href="employee_directory.php" class="btn-secondary">View Directory</a>
