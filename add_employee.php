@@ -71,6 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $emergency_name = trim($_POST['emergency_name'] ?? '');
     $emergency_phone = trim($_POST['emergency_phone'] ?? '');
     $emergency_relationship = trim($_POST['emergency_relationship'] ?? '');
+    $hired_date = trim($_POST['hired_date'] ?? '');
 
     // SERVER SIDE VALIDATION
 
@@ -121,6 +122,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (empty($location_id)) {
         $errors[] = "Location is required";
     }
+
+    if (!empty($hired_date)) {
+    // Validate date format
+    $date_obj = DateTime::createFromFormat('Y-m-d', $hired_date);
+    if (!$date_obj || $date_obj->format('Y-m-d') !== $hired_date) {
+        $errors[] = "Invalid hired date format";
+    } else {
+        // Check it's not in the future
+        $today = new DateTime();
+        if ($date_obj > $today) {
+            $errors[] = "Hired date cannot be in the future";
+        }
+    }
+}
 
     // Checks whether NIN already exists in the database
 
@@ -203,7 +218,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $location_id,
                 $emergency_name,
                 $emergency_phone,
-                $emergency_relationship
+                $emergency_relationship,
+                $hired_date
+
             ]);
             
             $success = true;
@@ -406,6 +423,20 @@ try {
                     </select>
                 </div>
             </div>
+
+
+            <div class="form-group">
+                <label for="hired_date">Hired Date: <span class="required">*</span></label>
+                <input 
+                type="date" 
+                id="hired_date" 
+                name="hired_date" 
+                required
+                max="<?php echo date('Y-m-d'); ?>"
+                value="<?php echo htmlspecialchars($_POST['hired_date'] ?? date('Y-m-d')); ?>"
+            >
+            </div>
+
         </div>
         
         <!-- Emergency Contact Section -->
