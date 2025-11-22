@@ -1,6 +1,8 @@
 <?php
 
-// IN php all arrays are associative hence I can treat them like dictionaries
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 
 require_once "db_connect.php";
 require_once "includes/header.php";
