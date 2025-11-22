@@ -69,9 +69,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "Role/Position is required";
     }
     
-    if (empty($department_name)) {
-        $errors[] = "Department is required";
-    }
     
     if (empty($location_id)) {
         $errors[] = "Location is required";
@@ -367,12 +364,11 @@ try {
             
             <div class="form-row">
                 <div class="form-group">
-                    <label for="emergency_name">Contact Name: <span class="required">*</span></label>
+                    <label for="emergency_name">Contact Name: <span class="required"></span></label>
                     <input 
                         type="text" 
                         id="emergency_name" 
                         name="emergency_name" 
-                        required
                         value="<?php echo htmlspecialchars($_POST['emergency_name'] ?? ''); ?>"
                         placeholder="e.g., Marylynne Jonsson"
                     >
@@ -392,12 +388,11 @@ try {
             
             <div class="form-row">
                 <div class="form-group">
-                    <label for="emergency_phone">Contact Phone: <span class="required">*</span></label>
+                    <label for="emergency_phone">Contact Phone: <span class="required"></span></label>
                     <input 
                         type="tel" 
                         id="emergency_phone" 
                         name="emergency_phone" 
-                        required
                         pattern="[0-9]{5}\s?[0-9]{6}"
                         value="<?php echo htmlspecialchars($_POST['emergency_phone'] ?? ''); ?>"
                         placeholder="e.g., 07437 831717"
@@ -406,7 +401,6 @@ try {
             </div>
         </div>
         
-        <!-- Form Actions -->
         <div class="form-actions">
             <button type="submit" class="btn-submit">Add Employee</button>
             <a href="employee_management.php" class="btn-cancel">Cancel</a>
