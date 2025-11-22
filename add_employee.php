@@ -4,7 +4,7 @@ require_once "db_connect.php";
 require_once "includes/header.php";
 
 function generateEmployeeID($pdo, $role_name) {
-
+    // Map roles to department codes
     $dept_codes = [
         'Factory Worker' => '122',
         'Delivery Driver' => '123',
@@ -12,43 +12,49 @@ function generateEmployeeID($pdo, $role_name) {
         'Front End Developer' => '151',
         'Back End Developer' => '152',
         'Full Stack Developer' => '153',
+        'Junior Developer' => '154',        
         'Cyber Security' => '155',
-        'CTO' => '112',
-        'CMO' => '112',
         'CEO' => '112',
+        'COO' => '112',                    
+        'CFO' => '112',                    
+        'CMO' => '112',
+        'CTO' => '112',
         'PA' => '112',
         'Financial Analyst' => '132',
-        'Product Designer' => '143',
+        'Accountant' => '131',             
         'Brand Developer' => '141',
-        'Industry Researcher' => '142'
+        'Industry Researcher' => '142',
+        'Product Designer' => '143'
     ];
+
+    // DEBUG: show what role name is being passed
+    // You can remove or comment this line after debugging
+    error_log("Generating Employee ID for role: $role_name");
+
+    // Check if role exists in our department code mapping
+    if (!isset($dept_codes[$role_name])) {
+        throw new Exception("Role '$role_name' does not have a department code defined!");
+    }
 
     $dept_code = $dept_codes[$role_name];
 
     $attempts = 0;
-
     do {
-        $random_suffix = str_pad(rand(0,99999), 5, "0", STR_PAD_LEFT);
+        $random_suffix = str_pad(rand(0, 99999), 5, "0", STR_PAD_LEFT);
         $employee_id = $dept_code . $random_suffix;
 
         $check = $pdo->prepare("SELECT employee_id FROM employee WHERE employee_id = ?");
         $check->execute([$employee_id]);
         $exists = $check->fetch();
-        
+
         $attempts++;
-
-
     } while ($exists && $attempts < 100);
 
     if ($attempts >= 100) {
         throw new Exception("Could not generate unique employee ID after 100 attempts");
-        
     }
 
     return $employee_id;
-
-
-
 }
 
 
@@ -73,7 +79,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $emergency_relationship = trim($_POST['emergency_relationship'] ?? '');
     $hired_date = trim($_POST['hired_date'] ?? '');
 
-    echo($role_name);
 
     // SERVER SIDE VALIDATION
 
