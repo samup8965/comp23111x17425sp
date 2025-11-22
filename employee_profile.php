@@ -31,7 +31,6 @@ try {
                 d.department_name,
                 l.location_name,
                 l.city,
-                l.address AS office_address
             FROM employee e
             INNER JOIN role r ON e.role_id = r.role_id
             INNER JOIN department d ON r.department_id = d.department_id
@@ -156,12 +155,6 @@ function formatDate($date) {
                     </span>
                 </div>
                 
-                <?php if (!empty($employee['office_address'])): ?>
-                <div class="info-item">
-                    <span class="info-label">Office Address:</span>
-                    <span class="info-value"><?= htmlspecialchars($employee['office_address']); ?></span>
-                </div>
-                <?php endif; ?>
             </div>
         </div>
         
