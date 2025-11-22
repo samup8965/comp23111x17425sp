@@ -44,7 +44,7 @@ if (!empty($search_name)) {
     $params[":search_name"] = "%" . $search_name . "%";
 }
 
-### Need to add filter conditions for drop downs 
+// Need to add filter conditions for drop downs 
 
 if (!empty($filter_department)) {
     $conditions[] = "d.department_name = :filter_department";
@@ -62,7 +62,7 @@ if (!empty($filter_start_date)) {
 }
 
 if (!empty($filter_location)) {
-    $conditions[] = "CONCAT(l.location_name, ', ', l.city) = :filter_start_date";
+    $conditions[] = "CONCAT(l.location_name, ', ', l.city) = :filter_location";
     $params[':filter_location'] = $filter_location;
 }
 
@@ -127,7 +127,7 @@ try {
 
 <!--  Filter section-->
         <div class = "filter-section">
-            <h3> Filterns </h3>
+            <h3> Filters </h3>
 
             <!-- Loop through the departments and add them as options in drop down -->
 
@@ -189,7 +189,7 @@ try {
         </div>
                     <!-- If any of them are filled give option to clear -->
         
-        <button type="submit" class="btn-search">Search and filter_var</button>
+        <button type="submit" class="btn-search">Search and filter</button>
         <?php if (!empty($search_name) || !empty($filter_department) || !empty($filter_role) || !empty($filter_location) || !empty($filter_start_date)): ?>
                 <a href="?" class="btn-clear">Clear</a>
             <?php endif; ?>
