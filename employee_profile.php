@@ -30,7 +30,7 @@ try {
                 r.role_name,
                 d.department_name,
                 l.location_name,
-                l.city,
+                l.city
             FROM employee e
             INNER JOIN role r ON e.role_id = r.role_id
             INNER JOIN department d ON r.department_id = d.department_id
