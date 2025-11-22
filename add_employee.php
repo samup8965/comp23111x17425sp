@@ -202,7 +202,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 emergency_contact_phone,
                 emergency_contact_relationship,
                 hired_date
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
             
             $insert_stmt = $pdo->prepare($insert_sql);
             $insert_stmt->execute([
