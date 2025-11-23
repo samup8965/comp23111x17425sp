@@ -76,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         ":employee_id" => $employee_details["employee_id"],
                         ":employee_name" => $employee_details["name"],
                         ":role_name" => $employee_details["role_name"],
-                        ":department_name" => $employee_details["depertment_name"],
+                        ":department_name" => $employee_details["department_name"],
                         ":termination_reason" => $termination_reason,
                         ":deleted_by" => $deleted_by
                     ]);
