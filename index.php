@@ -5,7 +5,6 @@ require_once 'includes/header.php';
 
 <div class="container">
     <h2>Welcome to the Employee Management System</h2>
-    <p>Select an option from the navigation menu above or use the quick links below:</p>
     
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem;">
         
