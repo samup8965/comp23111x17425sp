@@ -1,7 +1,7 @@
 <?php
 
-require_once = "db_connect.php";
-require_once = "includes/header.php";
+require_once "db_connect.php";
+require_once "includes/header.php";
 
 
 $errors = [];
@@ -11,7 +11,6 @@ $employee = null;
 // Search for employee
 
 if (isset($_GET['search']) && !empty($_GET['employee_id'])) {
-    $search_submitted = true;
     $employee_id = trim($_GET['employee_id']);
     
     try {
@@ -71,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["promote"])) {
             $stmt -> execute([$new_salary, $employee_id]);
 
 
-            $success = true
+            $success = true;
         } catch (PDOException $e) {
         $errors[] = "Error processing promotion " . $e->getMessage();
     }
@@ -89,15 +88,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["promote"])) {
     <!-- Success Message -->
     <?php if ($success): ?>
         <div class="success-message">
-            <h3>✓ Promotion Processed Successfully!</h3>
-            <p><strong><?php echo htmlspecialchars($employee['name']); ?></strong> (ID: <?php echo htmlspecialchars($employee['employee_id']); ?>) has received a pay raise.</p>
-            
-            <div class="salary-comparison">
-                <div class="salary-box">
-                    <div class="salary-label">Previous Salary</div>
-                    <div class="salary-amount">£<?php echo number_format($current_salary, 2); ?></div>
-                </div>
-                
+            <h3> Promotion Processed Successfully!</h3>
+            <p><strong><?php echo htmlspecialchars($employee['name']); ?></strong> (ID: <?php echo htmlspecialchars($employee['employee_id']); ?>) has received a pay raise.</p>    
                 
                 <div class="salary-box highlight">
                     <div class="salary-label">New Salary</div>
