@@ -1,7 +1,7 @@
 <?php
 
-require_once = "db_connect.php"
-require_once = "includes/header.php"
+require_once = "db_connect.php";
+require_once = "includes/header.php";
 
 
 $errors = [];
@@ -60,8 +60,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["promote"])) {
 
     // Calculate new salary
     if(empty($errors)) {
-        $increase_multiplier = 1 + ($percentage_increase / 100)
-        $new_salart = round($current_salary * $increase_multiplier, 2);
+        $increase_multiplier = 1 + ($percentage_increase / 100);
+        $new_salary = round($current_salary * $increase_multiplier, 2);
     }
 
     if (empty($errors)) {
@@ -71,11 +71,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["promote"])) {
             $stmt -> execute([$new_salary, $employee_id]);
 
 
-            $sucess = true
-        }
-    } catch (PDOException $e) {
+            $success = true
+        } catch (PDOException $e) {
         $errors[] = "Error processing promotion " . $e->getMessage();
     }
+
+    } 
 
 }
 
@@ -103,10 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["promote"])) {
                     <div class="salary-amount">£<?php echo number_format($new_salary, 2); ?></div>
                 </div>
             </div>
-            
-            <div class="increase-details">
-                <p><strong>Increase:</strong> <?php echo number_format($percentage_increase, 2); ?>% (+£<?php echo number_format($salary_increase, 2); ?>)</p>
-            </div>
+        
             
             <div class="success-actions">
                 <a href="promote_employee.php" class="btn-action">Process Another Promotion</a>
