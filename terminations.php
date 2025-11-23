@@ -1,7 +1,7 @@
 <?php
 
-require_once "db_connect.php"
-require_once "includes/header.php"
+require_once "db_connect.php";
+require_once "includes/header.php";
 
 
 // Process form submission
@@ -23,8 +23,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error_messages[] = "Please enter an employee ID to delete";
     } elseif (empty($termination_reason)) {
         $error_messages[] = "Please provide a termination reason";
-    } elseif (empty($termination_reason)) {
-        $error_messages[] = "Please provide a termination reason.";
     } elseif (strlen($termination_reason) < 10) {
         $error_messages[] = "Termination reason must be at least 10 characters.";
     } elseif (strlen($termination_reason) > 500) {
@@ -34,16 +32,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     
     
     elseif (empty($deleted_by)) {
-        $error_messages[] = "Please enter your employee ID"
+        $error_messages[] = "Please enter your employee ID";
     } else {
         try {
             // We need to check if employee exists and get their details
 
-            $sql = "SELECT e.employee_id, e.name, r.role_name d.department_name
+            $sql = "SELECT e.employee_id, e.name, r.role_name, d.department_name
             FROM employee e
             INNER JOIN role r on e.role_id = r.role_id
             INNER JOIN department d ON r.department_id = d.department_id
-            WHERE e.employee_id = :employee_id"
+            WHERE e.employee_id = :employee_id";
 
             $stmt = $pdo->prepare($sql);
             $stmt->execute([":employee_id" => $employee_id]);
@@ -54,13 +52,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             } else {
                 // Now we check if the deleted_by employee ID exists
 
-                $sql = "SELECT employee_id FROM employee WHERE employee_id = :deleted_by"
+                $sql = "SELECT employee_id FROM employee WHERE employee_id = :deleted_by";
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([":deleted_by" => $deleted_by]);
                 $deleter_details = $stmt->fetch();
 
                 if (!$deleter_details) {
-                    $error_messages[] = "Invalid 'Deleted By' employee ID"
+                    $error_messages[] = "Invalid 'Deleted By' employee ID";
 
                 } else {
                     // All validations passed so we can log and delete
@@ -71,14 +69,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     $log_sql = "INSERT INTO contract_termination_log
                     (employee_id, employee_name, role_name, department_name, termination_reason, termination_date, termination_time, deleted_by_employee_id)
                     VALUES
-                    (:employee_id, :employee_name, :role_name, :department_name, :termination_reason, CURDATE(), CURTIME(), deleted_by)";
+                    (:employee_id, :employee_name, :role_name, :department_name, :termination_reason, CURDATE(), CURTIME(), :deleted_by)";
 
                     $log_stmt = $pdo->prepare($log_sql);
                     $log_stmt->execute([
                         ":employee_id" => $employee_details["employee_id"],
                         ":employee_name" => $employee_details["name"],
                         ":role_name" => $employee_details["role_name"],
-                        ":department_name" => $employee_details["depertmant_name"],
+                        ":department_name" => $employee_details["depertment_name"],
                         ":termination_reason" => $termination_reason,
                         ":deleted_by" => $deleted_by
                     ]);
@@ -124,6 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="error-message">
             <?php foreach ($error_messages as $error): ?>
                 <p> <?php echo $error; ?></p>
+            <?php endforeach; ?>
         </div>
     <?php endif; ?>
     
@@ -151,7 +150,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     placeholder="e.g., Employee resigned for a different job opportunity"
                     minlength="10"
                     maxlength="500"
-                    value="<?php echo htmlspecialchars($termination_reason ?? ''); ?>"
                     required
                 ><?php echo htmlspecialchars($termination_reason ?? ''); ?></textarea>
             </div>
