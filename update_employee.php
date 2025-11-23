@@ -411,7 +411,6 @@ try {
                         max="<?php echo date('Y-m-d'); ?>"
                         value="<?php echo htmlspecialchars($employee['hired_date'] ?? ''); ?>"
                     >
-                    <small>Optional</small>
                 </div>
             </div>
         </div>
