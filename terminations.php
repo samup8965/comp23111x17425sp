@@ -121,7 +121,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php if (!empty($error_messages)): ?>
         <div class="error-message">
             <?php foreach ($error_messages as $error): ?>
-                <p> <?php echo $error; ?></p>
+                <p><?php echo $error; ?></p>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
