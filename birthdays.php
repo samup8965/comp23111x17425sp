@@ -1,14 +1,14 @@
 <?php
 
 require_once "db_connect.php";
-require_once "includes/header.php"
+require_once "includes/header.php";
 
 
 $sql = "SELECT e.employee_id, e.name, e.dob
   FROM employee e
   WHERE MONTH(e.dob) = MONTH(CURDATE())
-  ORDER BY DAY(e.dob) ASC;
-"
+  ORDER BY DAY(e.dob) ASC
+";
 
 
 try {
@@ -18,11 +18,10 @@ try {
 } catch (PDOException $e) {
     echo "Database error: " . $e->getMessage();
     $employees = [];
-    $employees_count = 0;
 }
 
 // Gets the current month in a word format
-$current_month = date("F")
+$current_month = date("F");
 ?>
 
 
