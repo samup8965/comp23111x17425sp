@@ -35,7 +35,7 @@ if (isset($_GET["search"]) && !empty($_GET["employee_id"])) {
                     INNER JOIN role r ON e.role_id = r.role_id
                     WHERE e.employee_id = ?";
 
-        $stmt = $pdo ->prepare($sql)
+        $stmt = $pdo ->prepare($sql);
         $stmt -> execute([$employee_id]);
         $employee = $stmt->fetch();
 
@@ -184,11 +184,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update"])) {
                 emergency_contact_name = ?,
                 emergency_contact_phone = ?,
                 emergency_contact_relationship = ?,
-                hired_data = ?
+                hired_date = ?
                 WHERE employee_id = ?";
 
             $stmt = $pdo->prepare($sql);
-            $update_stmt->execute([
+            $stmt->execute([
                 $name,
                 $email,
                 $dob,
@@ -198,6 +198,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update"])) {
                 $role_id,
                 $location_id,
                 $emergency_name,
+                $emergency_phone,
                 $emergency_relationship,
                 $hired_date,
                 $employee_id
@@ -213,16 +214,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update"])) {
 // Fetch the options for dropdowns
 
 try {
-    $roles = $pdo->query("SELECT DISTINCT role_name from role ORDER BY role_name")->fetchALL(PDO::FETCH_COLUMN);
+    $roles = $pdo->query("SELECT DISTINCT role_name from role ORDER BY role_name")->fetchAll(PDO::FETCH_COLUMN);
 } catch (PDOException $e) {
-    $roles = []
+    $roles = [];
 }
 
 
 try {
-    $location = $pdo->query("SELECT location id, CONCAT(location_name, ', ', city) as full_location FROM location ORDER BY full_location")->fetchAll(PDO::FETCH_ASSOC);
+    $locations = $pdo->query("SELECT location_id, CONCAT(location_name, ', ', city) as full_location FROM location ORDER BY full_location")->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    $locations = []
+    $locations = [];
 }
 
 ?>
