@@ -126,10 +126,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
     <?php endif; ?>
     
-    <div class="form-container">
+    <div class="form-group">
         <form method="POST">
             
-            <div class="form-field">
+            <div class="form-section">
                 <label for="employee_id">Employee ID to Delete:</label>
                 <input 
                     type="text" 
@@ -141,7 +141,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 >
             </div>
             
-            <div class="form-field">
+            <div class="form-section">
                 <label for="termination_reason">Termination Reason:</label>
                 <textarea 
                     name="termination_reason" 
@@ -154,7 +154,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 ><?php echo htmlspecialchars($termination_reason ?? ''); ?></textarea>
             </div>
             
-            <div class="form-field">
+            <div class="form-section">
                 <label for="deleted_by">Your Employee ID (Person Processing Termination):</label>
                 <input 
                     type="text" 
@@ -167,7 +167,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </div>
             
             <div class="form-actions">
-                <button type="submit" class="btn-danger">Process Termination</button>
+                <button type="submit" class="btn-submit">Process Termination</button>
                 <a href="employee_directory.php" class="btn-secondary">Cancel</a>
             </div>
             
