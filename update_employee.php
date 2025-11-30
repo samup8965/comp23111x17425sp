@@ -33,7 +33,7 @@ if (isset($_GET["search"]) && !empty($_GET["employee_id"])) {
                         e.hired_date
                     FROM employee e
                     INNER JOIN role r ON e.role_id = r.role_id
-                    LEFT JOIN emergency_contact ON e.employee_id = ec.employee_id
+                    LEFT JOIN emergency_contact ec ON e.employee_id = ec.employee_id
                     INNER JOIN emer
                     WHERE e.employee_id = ?";
 

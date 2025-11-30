@@ -223,9 +223,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         // Insert into emergency_contact table
         $emergency_sql = "INSERT INTO emergency_contact (
             employee_id,
-            contact_name,
-            relationship,
-            phone
+            emergency_contact_name,
+            emergency_contact_relationship,
+            emergency_contact_phone
         ) VALUES (?, ?, ?, ?)";
         
         $emergency_stmt = $pdo->prepare($emergency_sql);
