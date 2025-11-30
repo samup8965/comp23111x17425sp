@@ -35,6 +35,7 @@ try {
             INNER JOIN role r ON e.role_id = r.role_id
             INNER JOIN department d ON r.department_id = d.department_id
             INNER JOIN location l ON e.location_id = l.location_id
+            LEFT JOIN emergency_contact ec ON e.employee_id = ec.employee_id
             WHERE e.employee_id = :employee_id";
     
     $stmt = $pdo->prepare($sql);

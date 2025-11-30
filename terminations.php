@@ -48,7 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $employee_details = $stmt->fetch();
 
             if (!$employee_details) {
-                $error_messages[] = "Employee ID " . htmlspecialchars($employee_id) . "does not exist";
+                $error_messages[] = "Employee ID " . htmlspecialchars($employee_id) . " does not exist";
             } else {
                 // Now we check if the deleted_by employee ID exists
 

@@ -184,49 +184,68 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // If there are no errors, we just insert the employee
 
     if (empty($errors)) {
-        try {
-            $employee_id = generateEmployeeID($pdo, $role_name);
-            $insert_sql = "INSERT INTO employee (
-                employee_id,
-                name, 
-                email, 
-                dob, 
-                salary, 
-                home_address, 
-                contract, 
-                nin, 
-                role_id, 
-                location_id,
-                emergency_contact_name,
-                emergency_contact_phone,
-                emergency_contact_relationship,
-                hired_date
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-            
-            $insert_stmt = $pdo->prepare($insert_sql);
-            $insert_stmt->execute([
-                $employee_id,
-                $name,
-                $email,
-                $dob,
-                $salary,
-                $home_address,
-                $contract,
-                $nin,
-                $role_id,
-                $location_id,
-                $emergency_name,
-                $emergency_phone,
-                $emergency_relationship,
-                $hired_date
-
-            ]);
-            
-            $success = true;
-        } catch (PDOException $e) {
-            $errors[] = "Error inserting employee: " . $e->getMessage();
-        }
+    try {
+        // Start a transaction to ensure both inserts succeed or both fail
+        $pdo->beginTransaction();
+        
+        $employee_id = generateEmployeeID($pdo, $role_name);
+        
+        // Insert into employee table (without emergency contact fields)
+        $insert_sql = "INSERT INTO employee (
+            employee_id,
+            name, 
+            email, 
+            dob, 
+            salary, 
+            home_address, 
+            contract, 
+            nin, 
+            role_id, 
+            location_id,
+            hired_date
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        
+        $insert_stmt = $pdo->prepare($insert_sql);
+        $insert_stmt->execute([
+            $employee_id,
+            $name,
+            $email,
+            $dob,
+            $salary,
+            $home_address,
+            $contract,
+            $nin,
+            $role_id,
+            $location_id,
+            $hired_date
+        ]);
+        
+        // Insert into emergency_contact table
+        $emergency_sql = "INSERT INTO emergency_contact (
+            employee_id,
+            contact_name,
+            relationship,
+            phone
+        ) VALUES (?, ?, ?, ?)";
+        
+        $emergency_stmt = $pdo->prepare($emergency_sql);
+        $emergency_stmt->execute([
+            $employee_id,
+            $emergency_name,
+            $emergency_relationship,
+            $emergency_phone
+        ]);
+        
+        // Commit the transaction - both inserts succeeded
+        $pdo->commit();
+        
+        $success = true;
+    } catch (PDOException $e) {
+        // Rollback the transaction if anything failed
+        $pdo->rollBack();
+        $errors[] = "Error inserting employee: " . $e->getMessage();
     }
+}
 }
 
 // Fetch options for the dropdowns

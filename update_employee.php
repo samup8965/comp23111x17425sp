@@ -27,12 +27,14 @@ if (isset($_GET["search"]) && !empty($_GET["employee_id"])) {
                         e.role_id,
                         r.role_name,
                         e.location_id,
-                        e.emergency_contact_name,
-                        e.emergency_contact_phone,
-                        e.emergency_contact_relationship,
+                        ec.emergency_contact_name,
+                        ec.emergency_contact_phone,
+                        ec.emergency_contact_relationship,
                         e.hired_date
                     FROM employee e
                     INNER JOIN role r ON e.role_id = r.role_id
+                    LEFT JOIN emergency_contact ON e.employee_id = ec.employee_id
+                    INNER JOIN emer
                     WHERE e.employee_id = ?";
 
         $stmt = $pdo ->prepare($sql);
@@ -171,44 +173,62 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update"])) {
     // If there are no errors we can update the employee
 
     if (empty($errors)) {
-        try {
-            $sql = "UPDATE employee SET
-                name = ?,
-                email = ?,
-                dob = ?,
-                home_address = ?,
-                contract = ?,
-                nin = ?,
-                role_id = ?,
-                location_id = ?,
-                emergency_contact_name = ?,
-                emergency_contact_phone = ?,
-                emergency_contact_relationship = ?,
-                hired_date = ?
-                WHERE employee_id = ?";
+    try {
+        // Start a transaction to ensure both updates succeed or both fail
+        $pdo->beginTransaction();
+        
+        // Update employee table 
+        $sql = "UPDATE employee SET
+            name = ?,
+            email = ?,
+            dob = ?,
+            home_address = ?,
+            contract = ?,
+            nin = ?,
+            role_id = ?,
+            location_id = ?,
+            hired_date = ?
+            WHERE employee_id = ?";
 
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([
-                $name,
-                $email,
-                $dob,
-                $home_address,
-                $contract,
-                $nin,
-                $role_id,
-                $location_id,
-                $emergency_name,
-                $emergency_phone,
-                $emergency_relationship,
-                $hired_date,
-                $employee_id
-            ]);
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            $name,
+            $email,
+            $dob,
+            $home_address,
+            $contract,
+            $nin,
+            $role_id,
+            $location_id,
+            $hired_date,
+            $employee_id
+        ]);
+        
+        // Update emergency_contact table
+        $emergency_sql = "UPDATE emergency_contact SET
+            emergency_contact_name = ?,
+            emergency_contact_phone = ?,
+            emergency_contact_relationship = ?
+            WHERE employee_id = ?";
+        
+        $emergency_stmt = $pdo->prepare($emergency_sql);
+        $emergency_stmt->execute([
+            $emergency_name,
+            $emergency_phone,
+            $emergency_relationship,
+            $employee_id
+        ]);
+        
+        // Commit the transaction - both updates succeeded
+        $pdo->commit();
 
-            $success = true;
-        } catch (PDOException $e) {
-            $errors[] = "Error updating employee " . $e->getMessage();
-        }
+        $success = true;
+    } catch (PDOException $e) {
+        // Rollback the transaction if anything failed
+        $pdo->rollBack();
+        $errors[] = "Error updating employee " . $e->getMessage();
     }
+}
 
 }
 // Fetch the options for dropdowns
