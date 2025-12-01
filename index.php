@@ -31,6 +31,14 @@ require_once 'includes/header.php';
             <p>Process contract terminations</p>
             <a href="terminations.php" style="display: inline-block; margin-top: 1rem; padding: 0.5rem 1rem; background-color: #dc3545; color: white; text-decoration: none; border-radius: 3px;">Process</a>
         </div>
+
+        <div style = "border: 1px solid #ddd; padding: 1.5rem; border-radius: 5px;">
+            <h3> Delete old logs</h3>
+            <form action = "process.php" method = "POST">
+                <button type ="submit">Delete</button>
+            </form>
+
+        </div>
         
     </div>
 </div>
