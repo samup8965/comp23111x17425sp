@@ -34,8 +34,9 @@ require_once 'includes/header.php';
 
         <div style = "border: 1px solid #ddd; padding: 1.5rem; border-radius: 5px;">
             <h3> Delete old logs</h3>
+            <p>Delete 3 year old contract logs</p>
             <form action = "process.php" method = "POST">
-                <button type ="submit">Delete</button>
+                <button class = "btn-action" type ="submit">Delete</button>
             </form>
 
         </div>
