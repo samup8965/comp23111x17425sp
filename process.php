@@ -1,6 +1,7 @@
 <?php
 
 require_once "includes/header.php";
+require_once "db_connect.php";
 
 $success = false;
 
@@ -15,11 +16,8 @@ try {
 $pdo = null;
 ?>
 
-<!DOCTYPE html>
-<html>
 
 
-<body>
 <div class="container">
     <?php if ($success): ?>
         <h2>Cleanup Completed</h2>
@@ -28,5 +26,3 @@ $pdo = null;
 
     <a class="btn-back" href="index.php">Back to Home</a>
 </div>
-</body>
-</html>
