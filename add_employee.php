@@ -91,19 +91,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $dob_date = new DateTime($dob);
         $today = new DateTime();
         $age = $today->diff($dob_date)->y;
-
-
-        echo "<pre>";
-        echo "DOB entered: " . $dob . "\n";
-        echo "DOB parsed as: " . $dob_date  . "\n";
-        echo "Today's date: " . $today. "\n";
-        echo "Calculated age: " . $age . "\n";
-        echo "Full diff: ";
-        print_r($today->diff($dob_date));
-        echo "</pre>";
-
-
-
         if ($age < 18) {
             $errors[] = "Employee must be at least 18 years old. Current age: $age";
         }
