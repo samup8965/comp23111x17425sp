@@ -91,7 +91,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $dob_date = new DateTime($dob);
         $today = new DateTime();
         $age = $today->diff($dob_date)->y;
-        echo $age;
         if ($age < 18) {
             $errors[] = "Employee must be at least 18 years old. Current age: $age";
         }
