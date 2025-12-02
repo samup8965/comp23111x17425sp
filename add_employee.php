@@ -9,7 +9,7 @@ function generateEmployeeID($pdo, $role_name) {
         'Factory Worker' => '122',
         'Delivery Driver' => '123',
         'Health & Safety Officer' => '121',
-        'Front End Developer' => '151',
+        'Front End Developer' => '1511',
         'Back End Developer' => '152',
         'Full Stack Developer' => '153',
         'Junior Developer' => '154',        
