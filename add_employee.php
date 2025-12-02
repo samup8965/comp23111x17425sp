@@ -106,7 +106,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (empty($nin)) {
         $errors[] = "National Insurance Number is required";
     } elseif (!preg_match('/^[A-Z]{2}[0-9]{6}[A-D]$/', $nin)) {
-        $errors[] = "Invalid NIN format. Must be 2 letters, 6 digits, 1 letter and the last character must be A,B,C,D
+        $errors[] = "Invalid NIN format. Must be 2 letters, 6 digits, 1 letter and the last must be A,B,C,D"
     }
     
     if (empty($contract)) {
