@@ -345,7 +345,6 @@ try {
                         id="dob" 
                         name="dob" 
                         required
-                        max="<?php echo date('Y-m-d', strtotime('-18 years')); ?>"
                         value="<?php echo htmlspecialchars($_POST['dob'] ?? ''); ?>"
                     >
                     
@@ -360,7 +359,7 @@ try {
                         required
                         pattern="[A-Z]{2}[0-9]{6}[A-Z]"
                         value="<?php echo htmlspecialchars($_POST['nin'] ?? ''); ?>"
-                        placeholder="e.g., PS152291R"
+                        placeholder="e.g., PS152291A"
                         maxlength="9"
                     >
                 </div>
